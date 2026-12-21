@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Bangsa Manusia"
+		]
+	},
+	"uls-region-WW": "Sadunya",
+	"uls-region-SP": "Spisyal",
+	"uls-region-AM": "Amerika",
+	"uls-region-AF": "Aprika",
+	"uls-region-EU": "Yurup",
+	"uls-region-AS": "Asia",
+	"uls-region-ME": "Luk a Sebangan",
+	"uls-region-PA": "Pasipik",
+	"uls-region-all": "Langun na basa",
+	"uls-no-results-found": "Dala nailay a result",
+	"uls-no-results-suggestion-title": "Basi kalinian nengka i:",
+	"uls-search-help": "Makapangilay ka a pengguna i ngala na basa, ngala na sulat, ISO code na basa, atawa kapakay bun a ilayn i dairat",
+	"uls-search-placeholder": "Mangilay sa basa",
+	"uls-search-placeholder-short": "Mangilay"
+}

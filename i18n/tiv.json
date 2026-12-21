@@ -1,0 +1,22 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tinslog"
+		]
+	},
+	"uls-region-WW": "Tar cii",
+	"uls-region-SP": "Mba kposo",
+	"uls-region-AM": "Amerika",
+	"uls-region-AF": "Afrika",
+	"uls-region-EU": "Yurop",
+	"uls-region-AS": "Ashia",
+	"uls-region-ME": "Hen atô u Mdughwe u iyange",
+	"uls-region-PA": "Pasifik",
+	"uls-region-all": "Ijô cii",
+	"uls-no-results-found": "Kwagh zua ga",
+	"uls-common-languages": "Ijô i i tese",
+	"uls-no-results-suggestion-title": "Alaghga a fatyô u salen we ke:",
+	"uls-search-help": "U fatyô u keren sha iti i zwa, iti i ngeren, koodu u ISO u zwa shin u nenge sha vegher u tar.",
+	"uls-search-placeholder": "Ker zwa",
+	"uls-search-placeholder-short": "Ker"
+}
