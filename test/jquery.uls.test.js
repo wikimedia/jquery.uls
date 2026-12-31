@@ -18,6 +18,43 @@
 
 	QUnit.module( 'jquery.uls' );
 
+	QUnit.test( 'Local language search includes later words after prefix matches', function ( assert ) {
+		var results = [],
+			$input = $( '<input>' ).val( 'English' ).languagefilter( {
+				languages: {
+					'en-gb': 'Anglais britannique',
+					'en-ca': 'Canadian English',
+					en: 'English',
+					fr: 'French',
+					hi: 'Hindi',
+					'hif-deva': 'Fiji Hindi',
+					new: 'Newar'
+				},
+				lcd: {
+					resetNavigationIndex: ( function () {} ),
+					setGroupByRegionOverride: ( function () {} ),
+					append: function ( code ) {
+						results.push( code );
+					}
+				}
+			} );
+
+		assert.deepEqual( results, [ 'en', 'en-gb', 'en-ca' ], 'Names and autonyms, each once' );
+		assert.strictEqual( $input.data( 'languagefilter' ).selectedLanguage, 'en', 'Keep the prefix match selected' );
+		results = [];
+		$input.val( 'हिन्दी' ).languagefilter( 'search' );
+		assert.deepEqual( results, [ 'hi', 'hif-deva' ], 'Devanagari autonyms' );
+		results = [];
+		$input.val( 'भाषा' ).languagefilter( 'search' );
+		assert.deepEqual( results, [ 'new' ], 'Second word of नेपाल भाषा' );
+		results = [];
+		$input.val( 'glish' ).languagefilter( 'search' );
+		assert.deepEqual( results, [], 'No match inside a word' );
+		results = [];
+		$input.val( 'BRIT' ).languagefilter( 'search' );
+		assert.deepEqual( results, [ 'en-gb' ], 'Case insensitive word prefix' );
+	} );
+
 	QUnit.test( '-- Initial check', function ( assert ) {
 		assert.strictEqual( typeof $.fn.uls, 'function', '$.fn.uls is a function' );
 	} );

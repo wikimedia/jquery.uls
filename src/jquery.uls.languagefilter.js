@@ -174,7 +174,9 @@
 		},
 
 		search: function () {
-			var languages = Object.keys( this.options.languages ),
+			var wordStart,
+				languages = Object.keys( this.options.languages ),
+				laterMatches = [],
 				results = [],
 				query = ( this.$element.val() || '' ).trim().toLowerCase();
 
@@ -189,10 +191,17 @@
 			}
 
 			this.options.lcd.setGroupByRegionOverride( false );
-			// Local search results
-			results = languages.filter( function ( langCode ) {
-				return this.filter( langCode, query );
-			}.bind( this ) );
+			// Keep prefix matches first for keyboard selection and autocomplete.
+			wordStart = new RegExp( '\\s' + this.escapeRegex( query ), 'i' );
+			languages.forEach( function ( langCode ) {
+				if ( this.filter( langCode, query ) ) {
+					results.push( langCode );
+				} else if ( wordStart.test( this.options.languages[ langCode ] ) ||
+					wordStart.test( $.uls.data.getAutonym( langCode ) ) ) {
+					laterMatches.push( langCode );
+				}
+			}, this );
+			results = results.concat( laterMatches );
 
 			// Use the searchAPI if available, assuming that it has superior search results.
 			if ( this.options.searchAPI ) {
